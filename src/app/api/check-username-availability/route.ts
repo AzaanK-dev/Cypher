@@ -30,7 +30,7 @@ export async function GET(request:Request) {
             const errors = result.error.format().username?._errors
             return Response.json({
                 success: false,
-                message: "Invalid query params"
+                message: errors?.[0] ?? "Invalid username"
             },{status:400})
         }
 
