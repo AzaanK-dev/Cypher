@@ -1,0 +1,190 @@
+'use client'
+
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import { Controller, useForm } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod";
+import z from "zod"
+import { toast } from "@/components/ui/toast"
+import { Field, FieldError, FieldLabel } from "@/components/ui/field"
+import { Input } from "@/components/ui/input"
+import { Button } from "@/components/ui/button"
+import { Loader2 } from "lucide-react"
+import { signInSchema } from "@/schemas/signInSchema"
+import { signIn } from "next-auth/react"
+
+export default function Page() {
+    const [isSubmitting, setisSubmitting] = useState(false)
+
+
+    const router = useRouter()
+    // zod implimentation
+    const form = useForm<z.infer<typeof signInSchema>>({
+        resolver: zodResolver(signInSchema),
+        defaultValues: {
+            identifier: '',
+            password: ''
+        }
+    })
+
+
+    const onSubmit = async (data: z.infer<typeof signInSchema>) => {
+        setisSubmitting(true)
+        const result = await signIn("credentials", {
+            identifier: data.identifier,
+            password: data.password
+        })
+
+        if (result?.error) {
+            if (result.error == "CredentialSignin") {
+                toast.add({
+                    title: "Sign in Failed",
+                    description: "Incorrect username/email or password.",
+                    type: "error",
+                })
+            } else {
+                toast.add({
+                    title: "Sign in Failed",
+                    description: result.error,
+                    type: "error",
+                })
+            }
+        }
+
+        if (result?.url) {
+            router.replace("/dashboard")
+        }
+
+    }
+
+
+    return (
+        <div className="relative min-h-screen overflow-hidden bg-[#F8F7FF] px-4 py-10 sm:px-6 lg:px-8">
+
+            {/* background blobs */}
+            <div className="pointer-events-none absolute -left-24 -top-24 h-72 w-72 rounded-full bg-[#FFD8BE] opacity-80 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-42 -left-16 h-96 w-96 rounded-full bg-[#9381FF] opacity-30 blur-3xl" />
+            <div className="pointer-events-none absolute bottom-8 -right-2 h-72 w-72 rounded-full bg-[#FFD8BE] opacity-40 blur-3xl" />
+            <div className="pointer-events-none absolute right-10 top-24 h-24 w-24 rotate-12 rounded-3xl bg-[#B8B8FF] opacity-40 blur-md" />
+
+            <div className="relative mx-auto flex min-h-[calc(100vh-5rem)] w-full max-w-lg items-center justify-center">
+                <div className="w-full overflow-hidden rounded-[2rem] border border-[#B8B8FF]/40 bg-white shadow-2xl shadow-[#9381FF]/20">
+
+                    {/* Header */}
+                    <div className="relative border-b border-[#FFD8BE] bg-[#FFEEDD] px-6 py-8 sm:px-8">
+                        {/* sticker accent */}
+                        <div className="absolute right-6 top-6 h-10 w-10 rotate-6 rounded-2xl bg-[#9381FF] shadow-lg shadow-[#9381FF]/30" />
+
+                        <div className="mb-3 inline-flex items-center rounded-full bg-[#9381FF] px-3 py-1 text-xs font-bold text-white">
+                            Welcome Back
+                        </div>
+
+                        <h1 className="text-2xl font-extrabold tracking-tight text-[#2c2350] sm:text-3xl">
+                            Login to Your Profile
+                        </h1>
+
+                        <p className="mt-2 text-sm leading-relaxed text-[#6b638f]">
+                            Enter your details below.
+                        </p>
+                    </div>
+
+                    {/* Form */}
+                    <form action="" onSubmit={form.handleSubmit(onSubmit)}>
+                        <div className="px-6 py-8 sm:px-8">
+                            <div className="space-y-6">
+                                <Controller
+                                    name="identifier"
+                                    control={form.control}
+                                    render={({ field, fieldState }) => (
+                                        <Field data-invalid={fieldState.invalid} className="space-y-2">
+                                            <FieldLabel
+                                                htmlFor={field.name}
+                                                className="text-sm font-semibold text-[#2c2350]"
+                                            >
+                                                Username / Email 
+                                            </FieldLabel>
+                                            <Input
+                                                {...field}
+                                                id={field.name}
+                                                aria-invalid={fieldState.invalid}
+                                                placeholder="someguy@abcmail.com"
+                                                autoComplete="off"
+                                                className="h-12 rounded-xl border-[#B8B8FF] bg-[#F8F7FF] px-4 text-[#2c2350] placeholder:text-[#a9a3c9] focus-visible:border-[#9381FF] focus-visible:ring-[#9381FF]/40"
+                                            />
+                                            {fieldState.invalid && (
+                                                <FieldError errors={[fieldState.error]} />
+                                            )}
+                                        </Field>
+                                    )}
+                                />
+
+                                <Controller
+                                    name="password"
+                                    control={form.control}
+                                    render={({ field, fieldState }) => (
+                                        <Field data-invalid={fieldState.invalid} className="space-y-2">
+                                            <FieldLabel
+                                                htmlFor={field.name}
+                                                className="text-sm font-semibold text-[#2c2350]"
+                                            >
+                                                Password
+                                            </FieldLabel>
+                                            <Input
+                                                {...field}
+                                                id={field.name}
+                                                type="password"
+                                                aria-invalid={fieldState.invalid}
+                                                placeholder="••••••••"
+                                                autoComplete="off"
+                                                className="h-12 rounded-xl border-[#B8B8FF] bg-[#F8F7FF] px-4 text-[#2c2350] placeholder:text-[#a9a3c9] focus-visible:border-[#9381FF] focus-visible:ring-[#9381FF]/40"
+                                            />
+                                            {fieldState.invalid && (
+                                                <FieldError errors={[fieldState.error]} />
+                                            )}
+                                        </Field>
+                                    )}
+                                />
+
+                            </div>
+                        </div>
+
+                        {/* Submit Btn */}
+                        <div className="border-t border-[#B8B8FF]/30 bg-[#F8F7FF] px-6 py-6 sm:px-8">
+                            <Button
+                                type="submit"
+                                disabled={isSubmitting}
+                                className="h-12 w-full rounded-full bg-[#9381FF] font-bold text-white shadow-lg shadow-[#9381FF]/30 transition-transform hover:bg-[#8170f0] hover:scale-[1.01] active:scale-[0.99]"
+                            >
+                                {isSubmitting ? (
+                                    <div className="flex items-center">
+                                        <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                                        Creating User
+                                    </div>
+                                ) : (
+                                    "Sign In"
+                                )}
+                            </Button>
+                        </div>
+                    </form>
+
+
+                    {/* Sign In */}
+                    <div className="border-t border-[#B8B8FF]/30 px-6 py-5 text-center text-sm text-[#6b638f]">
+                        Wanna create an account?{" "}
+                        <a
+                            href="/sign-up"
+                            className="font-bold text-[#9381FF] underline-offset-4 transition-colors hover:underline"
+                        >
+                            Sign Up
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    )
+
+}
+
+

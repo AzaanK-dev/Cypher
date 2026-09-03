@@ -35,6 +35,7 @@ export default function Page() {
     }
   })
 
+  
   useEffect(() => {
     const checkUsernameAvailability = async () => {
       if (debouncedUsername) {
