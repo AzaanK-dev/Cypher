@@ -4,17 +4,18 @@ import { dbConnect } from "@/lib/dbConnect";
 import UserModel from "@/models/user";
 
 
-async function GET(request: Request) {
-    await dbConnect()
-
-    const session = await getServerSession(authOptions)
-    if(!session || !session.user){
-        return Response.json({
-            success: false,
-            message: "Not authnticated"
-        },{ status:405 })
-    }
+export async function GET() {
     try {
+        await dbConnect();
+
+        const session = await getServerSession(authOptions);
+        if (!session?.user?._id) {
+            return Response.json(
+                { success: false, message: "Not authenticated" },
+                { status: 401 }
+            );
+        }
+
         const user = await UserModel.findById(session.user._id).select("messages");
         
         if(!user){
@@ -29,7 +30,7 @@ async function GET(request: Request) {
         },{ status:200 })
 
     } catch (error) {
-        console.log("Error while getting messages");
+        console.error("Error while getting messages", error);
         return Response.json({
             success: false,
             message: "Error while getting messages"

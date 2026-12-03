@@ -3,11 +3,11 @@ import UserModel,{ Message } from "@/models/user";
 
 
 
-async function POST(request: Request) {
+export async function POST(request: Request) {
     await dbConnect();
     const { username, content } = await request.json()
     try {
-        const user = await UserModel.findOne(username)
+        const user = await UserModel.findOne({username})
         if (!user) {
             return Response.json({
                 success: false,

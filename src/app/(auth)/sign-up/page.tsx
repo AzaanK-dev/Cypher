@@ -133,7 +133,6 @@ export default function Page() {
           <form action="" onSubmit={form.handleSubmit(onSubmit)}>
             <div className="px-6 py-8 sm:px-8">
               <div className="space-y-6">
-
                 <Controller
                   name="username"
                   control={form.control}
@@ -145,7 +144,6 @@ export default function Page() {
                       >
                         Username
                       </FieldLabel>
-
                       <Input
                         {...field}
                         id={field.name}
@@ -158,7 +156,6 @@ export default function Page() {
                           setUsername(e.target.value)
                         }}
                       />
-
                       {/* Username message */}
                       {isCheckingUsername &&
                         <div className="flex items-center gap-2 -mt-1">
