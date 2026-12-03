@@ -17,7 +17,8 @@ export default function Page() {
     const router = useRouter()
 
     const form = useForm<z.infer<typeof verifySchema>>({
-        resolver: zodResolver(verifySchema)
+        resolver: zodResolver(verifySchema),
+        defaultValues: { code: "" },
     })
 
     const onSubmit = async (data: z.infer<typeof verifySchema>) => {

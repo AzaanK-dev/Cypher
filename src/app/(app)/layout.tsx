@@ -1,5 +1,6 @@
 import AuthProvider from "@/context/AuthProvider";
 import { Toaster } from "@/components/ui/toast";
+import {Navbar} from "@/components/Navbar";
 
 export default function RootLayout({
   children,
@@ -7,9 +8,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <AuthProvider>
+    <body className="min-h-full flex flex-col">
+      <Navbar />
       {children}
-      <Toaster />
-    </AuthProvider>
+    </body>
   );
 }

@@ -7,12 +7,13 @@ import type { NextRequest } from 'next/server'
 export async function proxy(request: NextRequest) {
     const token = await getToken({ req: request })
     const url = request.nextUrl
-    if (token && (
-        url.pathname.startsWith("/sign-in") ||
-        url.pathname.startsWith("/sign-up") ||
-        url.pathname.startsWith("/") ||
-        url.pathname.startsWith("/verify")
-    )) {
+    if (
+        token &&
+        (url.pathname === "/" ||
+            url.pathname === "/sign-in" ||
+            url.pathname === "/sign-up" ||
+            url.pathname.startsWith("/verify/"))
+    ) {
         return NextResponse.redirect(new URL('/dashboard', request.url))
 
     }

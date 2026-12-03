@@ -1,8 +1,8 @@
-import { Message } from "@/models/user";
+import type { Message } from "@/types/message";
 
 export interface ApiResponse{
     success: boolean;
     message: string;
-    isAcceptingMessages?: boolean;    // optional: only for few APIs (not for signup/signin)
+    isAcceptingMessage?: boolean;
     messages?: Array<Message>
 }

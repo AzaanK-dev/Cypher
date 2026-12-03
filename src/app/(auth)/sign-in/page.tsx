@@ -30,29 +30,34 @@ export default function Page() {
 
     const onSubmit = async (data: z.infer<typeof signInSchema>) => {
         setisSubmitting(true)
-        const result = await signIn("credentials", {
-            identifier: data.identifier,
-            password: data.password
-        })
+        try {
+            const result = await signIn("credentials", {
+                identifier: data.identifier.trim(),
+                password: data.password,
+                callbackUrl: "/dashboard",
+                redirect: false,
+            })
 
-        if (result?.error) {
-            if (result.error == "CredentialSignin") {
+            if (result?.error) {
                 toast.add({
-                    title: "Sign in Failed",
-                    description: "Incorrect username/email or password.",
+                    title: "Sign in failed",
+                    description: "Check your username/email, password, and verify your account.",
                     type: "error",
                 })
-            } else {
-                toast.add({
-                    title: "Sign in Failed",
-                    description: result.error,
-                    type: "error",
-                })
+                return
             }
-        }
 
-        if (result?.url) {
-            router.replace("/dashboard")
+            if (result?.ok) {
+                router.replace("/dashboard")
+            }
+        } catch {
+            toast.add({
+                title: "Sign in failed",
+                description: "Please try again.",
+                type: "error",
+            })
+        } finally {
+            setisSubmitting(false)
         }
 
     }

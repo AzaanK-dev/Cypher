@@ -3,7 +3,6 @@ import UserModel from "@/models/user";
 import bcrypt from "bcryptjs";
 import { NextAuthOptions } from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials"
-import { signIn } from "next-auth/react";
 
 // from next-auth documentation in configuration/credentials
 export const authOptions: NextAuthOptions = {
@@ -11,31 +10,39 @@ export const authOptions: NextAuthOptions = {
         CredentialsProvider({
             name: 'Credentials',
             credentials: {
-                username: { label: "Username", type: "text", placeholder: "jsmith" },
+                identifier: { label: "Username or email", type: "text", placeholder: "jsmith" },
                 password: { label: "Password", type: "password" }
             },
 
             async authorize(credentials: any): Promise<any> {
                 await dbConnect();
                 try {
+                    const identifier = credentials?.identifier?.trim();
+                    if (!identifier || !credentials?.password) return null;
+
                     const user = await UserModel.findOne({
                         $or: [
-                            { email: credentials.identifier.email },
-                            { username: credentials.identifier.username },
+                            { email: identifier.toLowerCase() },
+                            { username: identifier },
                         ]
                     })
-                    if (!user) throw new Error("User not found with this email/username")
-                    if (!user.isVerified) throw new Error("User not verified yet")
+                    if (!user || !user.isVerified) return null;
 
                     const isPasswordCorrect = await bcrypt.compare(credentials.password, user.password)
-                    if (isPasswordCorrect) {
-                        return user;
-                    } else {
-                        throw new Error("Password is Incorrect");
-                    }
+                    if (!isPasswordCorrect) return null;
 
-                } catch (err: any) {
-                    throw new Error(err)
+                    return {
+                        id: user._id.toString(),
+                        _id: user._id.toString(),
+                        username: user.username,
+                        email: user.email,
+                        isVerified: user.isVerified,
+                        isAcceptingMessages: user.isAcceptingMessage,
+                    };
+
+                } catch (err) {
+                    console.error("Credentials authorization failed", err);
+                    return null;
                 }
             }
         })
@@ -43,10 +50,14 @@ export const authOptions: NextAuthOptions = {
 
     callbacks: {
         async jwt({ token, user, }) {
-            token._id = user._id?.toString();
-            token.username = user.username;
-            token.isVerified = user.isVerified;
-            token.isAcceptingMessages = user.isAcceptingMessages;
+            // `user` is only provided on the initial sign-in. Keep the values
+            // already stored in the JWT on later session refreshes.
+            if (user) {
+                token._id = user._id?.toString();
+                token.username = user.username;
+                token.isVerified = user.isVerified;
+                token.isAcceptingMessages = user.isAcceptingMessages;
+            }
             return token
         },
         async session({ session, token }) {

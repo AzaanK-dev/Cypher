@@ -1,7 +1,6 @@
 import { getServerSession } from "next-auth";
 import { authOptions } from "../auth/[...nextauth]/options";
 import { dbConnect } from "@/lib/dbConnect";
-import mongoose from "mongoose";
 import UserModel from "@/models/user";
 
 
@@ -15,27 +14,8 @@ async function GET(request: Request) {
             message: "Not authnticated"
         },{ status:405 })
     }
-    const userId = new mongoose.Types.ObjectId(session?.user._id)
     try {
-        const user = await UserModel.aggregate([
-            {
-                $match: {id: userId}   
-            },
-            {
-                $unwind: "$messages"   // takes an array inside a document and creates a separate document for each array element.
-            },
-            {
-                $sort: {"$messages.createdAt": -1}
-            },
-            {
-                $group: {
-                    _id: "$_id",
-                    messages: {
-                        $push: "$messages"  
-                    }
-                }
-            }
-        ])
+        const user = await UserModel.findById(session.user._id).select("messages");
         
         if(!user){
             return Response.json({
@@ -45,7 +25,7 @@ async function GET(request: Request) {
         }
         return Response.json({
             success: true,
-            messages: user[0].messages
+            messages: user.messages.sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime())
         },{ status:200 })
 
     } catch (error) {
