@@ -117,15 +117,15 @@ export default function Page() {
             <div className="absolute right-6 top-6 h-10 w-10 rotate-6 rounded-2xl bg-[#9381FF] shadow-lg shadow-[#9381FF]/30" />
 
             <div className="mb-3 inline-flex items-center rounded-full bg-[#9381FF] px-3 py-1 text-xs font-bold text-white">
-              Create Account
+              The Beginning
             </div>
 
             <h1 className="text-2xl font-extrabold tracking-tight text-[#2c2350] sm:text-3xl">
-              Create Your Profile
+              Get Ready For Whispers
             </h1>
 
             <p className="mt-2 text-sm leading-relaxed text-[#6b638f]">
-              Enter your details below to create your account.
+              Let's Set You Up. Just a few details.
             </p>
           </div>
 
@@ -148,7 +148,7 @@ export default function Page() {
                         {...field}
                         id={field.name}
                         aria-invalid={fieldState.invalid}
-                        placeholder="someguy123"
+                        placeholder="someone"
                         autoComplete="off"
                         className="h-12 rounded-xl border-[#B8B8FF] bg-[#F8F7FF] px-4 text-[#2c2350] placeholder:text-[#a9a3c9] focus-visible:border-[#9381FF] focus-visible:ring-[#9381FF]/40"
                         onChange={(e) => {
@@ -195,7 +195,7 @@ export default function Page() {
                         id={field.name}
                         type="email"
                         aria-invalid={fieldState.invalid}
-                        placeholder="someguy@abcmail.com"
+                        placeholder="someone@abcmail.com"
                         autoComplete="off"
                         className="h-12 rounded-xl border-[#B8B8FF] bg-[#F8F7FF] px-4 text-[#2c2350] placeholder:text-[#a9a3c9] focus-visible:border-[#9381FF] focus-visible:ring-[#9381FF]/40"
                       />
@@ -258,12 +258,12 @@ export default function Page() {
 
           {/* Sign In */}
           <div className="border-t border-[#B8B8FF]/30 px-6 py-5 text-center text-sm text-[#6b638f]">
-            Already have an account?{" "}
+            Already joined the loop?{" "}
             <a
               href="/sign-in"
               className="font-bold text-[#9381FF] underline-offset-4 transition-colors hover:underline"
             >
-              Sign In
+              Get In
             </a>
           </div>
 

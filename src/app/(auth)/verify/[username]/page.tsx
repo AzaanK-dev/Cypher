@@ -115,7 +115,7 @@ export default function Page() {
                                 type="submit"
                                 className="h-12 w-full rounded-full bg-[#9381FF] font-bold text-white shadow-lg shadow-[#9381FF]/30 transition-transform hover:bg-[#8170f0] hover:scale-[1.01] active:scale-[0.99]"
                             >
-                                Sign Up
+                                Verify
                             </Button>
                         </div>
                     </form>

@@ -81,15 +81,15 @@ export default function Page() {
                         <div className="absolute right-6 top-6 h-10 w-10 rotate-6 rounded-2xl bg-[#9381FF] shadow-lg shadow-[#9381FF]/30" />
 
                         <div className="mb-3 inline-flex items-center rounded-full bg-[#9381FF] px-3 py-1 text-xs font-bold text-white">
-                            Welcome Back
+                            Look Who's Back.
                         </div>
 
                         <h1 className="text-2xl font-extrabold tracking-tight text-[#2c2350] sm:text-3xl">
-                            Login to Your Profile
+                            See What They Said
                         </h1>
 
                         <p className="mt-2 text-sm leading-relaxed text-[#6b638f]">
-                            Enter your details below.
+                            Drop Your Details To Get Inside.
                         </p>
                     </div>
 
@@ -112,7 +112,7 @@ export default function Page() {
                                                 {...field}
                                                 id={field.name}
                                                 aria-invalid={fieldState.invalid}
-                                                placeholder="someguy@abcmail.com"
+                                                placeholder="someone@abcmail.com"
                                                 autoComplete="off"
                                                 className="h-12 rounded-xl border-[#B8B8FF] bg-[#F8F7FF] px-4 text-[#2c2350] placeholder:text-[#a9a3c9] focus-visible:border-[#9381FF] focus-visible:ring-[#9381FF]/40"
                                             />
@@ -163,7 +163,7 @@ export default function Page() {
                                 {isSubmitting ? (
                                     <div className="flex items-center">
                                         <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                                        Creating User
+                                        Unlocking Your Space...
                                     </div>
                                 ) : (
                                     "Sign In"
@@ -175,12 +175,12 @@ export default function Page() {
 
                     {/* Sign In */}
                     <div className="border-t border-[#B8B8FF]/30 px-6 py-5 text-center text-sm text-[#6b638f]">
-                        Wanna create an account?{" "}
+                        First time here?{" "}
                         <a
                             href="/sign-up"
                             className="font-bold text-[#9381FF] underline-offset-4 transition-colors hover:underline"
                         >
-                            Sign Up
+                            Sign Me Up
                         </a>
                     </div>
 
